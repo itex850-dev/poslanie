@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171311">
+<title>Открытка для тебя</title>
+<style>
+  :root{color-scheme:dark;--ink:#f4e9da;--muted:#b7a79c;--rose:#f08b78;--gold:#edc798}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:#171311;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+  body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(1px);pointer-events:none}
+  body:before{width:58vmax;height:58vmax;left:-28vmax;top:-30vmax;background:radial-gradient(circle at 60% 65%,#793c35 0, #41221f 20%,transparent 68%);opacity:.7}
+  body:after{width:65vmax;height:65vmax;right:-34vmax;bottom:-38vmax;background:radial-gradient(circle at 35% 35%,#54402b 0,#32271e 25%,transparent 68%);opacity:.65}
+  .grain{position:fixed;inset:0;z-index:-1;opacity:.1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+  main{width:min(100% - 36px,680px);padding:28px 0}
+  .card{position:relative;min-height:560px;padding:clamp(30px,7vw,66px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #f3d4b22b;border-radius:3px;background:linear-gradient(145deg,#28201dd9,#211a18e8 60%,#2b211bde);box-shadow:0 30px 100px #0008,inset 0 1px #fff1;overflow:hidden;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+  .card:before{content:"";position:absolute;inset:12px;border:1px solid #f3d4b21a;pointer-events:none}
+  .ornament{font-size:22px;color:var(--gold);letter-spacing:.45em;margin:0 0 30px 9px;animation:fade 1.5s .3s both}
+  .eyebrow{font:600 10px/1.5 system-ui,sans-serif;letter-spacing:.29em;text-transform:uppercase;color:#d1aa8d;margin-bottom:18px;animation:fade 1.2s .45s both}
+  h1{font-weight:400;font-size:clamp(42px,9vw,76px);line-height:.98;letter-spacing:-.045em;margin:0;max-width:520px;animation:fade 1.4s .6s both}
+  h1 em{font-weight:400;color:var(--rose)}
+  .rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:32px 0 24px;animation:grow .9s 1s both}
+  .message{font-size:clamp(17px,3.5vw,21px);line-height:1.65;color:#dfd2c8;max-width:390px;margin:0;animation:fade 1.4s 1s both}
+  .message strong{font-weight:400;color:#fff1e2}
+  .signature{margin-top:38px;font-size:14px;font-style:italic;color:#b9a99a;animation:fade 1.4s 1.25s both}
+  .seal{position:absolute;bottom:28px;right:30px;width:42px;height:42px;border-radius:50%;border:1px solid #d99a80a6;display:grid;place-items:center;color:#dfa18c;font-size:17px;opacity:.75}
+  .hint{font:11px system-ui,sans-serif;letter-spacing:.08em;color:#8e7c70;margin-top:21px;text-align:center;opacity:0;animation:fade 1s 1.8s forwards}
+  @keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes grow{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:scaleX(1)}}
+  @media(max-width:520px){.card{min-height:520px}.seal{bottom:22px;right:24px}.ornament{margin-bottom:25px}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<main>
+  <article class="card" aria-labelledby="title">
+    <div class="ornament" aria-hidden="true">✳ &nbsp; ✳ &nbsp; ✳</div>
+    <div class="eyebrow">маленькое послание</div>
+    <h1 id="title">Иди <em>нахуй.</em></h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="message">Вот, собственно, и всё послание.<br><strong>Зато красиво оформлено.</strong></p>
+    <div class="signature">с теплом и без лишних слов</div>
+    <div class="seal" aria-hidden="true">✦</div>
+  </article>
+  <div class="hint">открытка, которую сложно забыть</div>
+</main>
+</body>
+</html>
